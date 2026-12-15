@@ -127,7 +127,10 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .story { position: relative; width: min(100vw, calc(100dvh * 9 / 16)); height: min(100dvh, calc(100vw * 16 / 9)); overflow: hidden; border-radius: 14px; container-type: size; }
 @media (max-width: 600px) { .story { border-radius: 0; } }
 .bar { position: absolute; z-index: 5; top: 2.2cqh; left: 4cqw; right: 4cqw; display: flex; gap: 1cqw; }
-.bar i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden; }
+.bar i { position: relative; flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); cursor: pointer; }
+.bar i::before { content: ""; position: absolute; inset: -1.8cqh -.5cqw; }
+.bar i b { border-radius: 2px; }
+.bar i:hover { background: rgba(255,255,255,.55); }
 .bar i b { display: block; height: 100%; width: 0; background: #fff; }
 .bar i.done b { width: 100%; }
 .bar i.now b { animation: fill var(--dur) linear forwards; }
@@ -287,7 +290,7 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .hint { position: absolute; z-index: 6; bottom: 2cqh; left: 4cqw; text-align: left; font: 600 2.4cqw "JB", monospace; letter-spacing: .2em; color: rgba(0,0,0,.45); pointer-events: none; transition: opacity .4s; }
 </style></head><body>
 <div class="story" id="story">
-  <div class="bar">${slides.map(() => "<i><b></b></i>").join("")}</div>
+  <div class="bar">${slides.map((_, k) => `<i role="button" tabindex="0" aria-label="${k + 1} 枚目へ"><b></b></i>`).join("")}</div>
   ${slides.join("\n")}
   <div class="nav"><button aria-label="前へ" id="prev"></button><button aria-label="次へ" id="next"></button></div>
   <button id="pp" aria-label="一時停止">❚❚</button>
@@ -315,6 +318,7 @@ function setPaused(p) {
   pp.textContent = p ? "▶" : "❚❚"; pp.setAttribute("aria-label", p ? "再生" : "一時停止");
   if (p) { clearTimeout(t); left = Math.max(0, left - (Date.now() - started)); } else arm();
 }
+bars.forEach((b, k) => { b.addEventListener("click", () => show(k)); b.addEventListener("keydown", (e) => { if (e.key === "Enter") show(k); }); });
 pp.onclick = (e) => { e.stopPropagation(); setPaused(!paused); };
 let holdT, held = false, holdWas = false;
 for (const id of ["prev", "next"]) {
