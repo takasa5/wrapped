@@ -4,12 +4,12 @@
 
 ## 作り方
 
-1. 下の「データの集め方」で `data/<年>/` に 4 つのファイルをそろえる（`data/` は `.gitignore` 済み。コミットしない）
+1. 下の「データの集め方」で `data/<年>/` に 6 つのファイルをそろえる（`data/` は `.gitignore` 済み。コミットしない）
 2. `node tools/build.mjs <年> data/<年> index.html`
 3. ブラウザで 1 枚ずつ見る（`index.html?s=<番号>` でその番号のスライドから始まる。0 が表紙）
 4. `index.html` だけをコミットして push する
 
-文言や構図は `tools/build.mjs` に直接書いてある。テーマごとに色と構図を変える（家 = 青と黄のドーナツ、遠出 = ライムに写真、寝た夜 = 月、寝られなかった夜 = 同じ位置に太陽、ライブ = 黒とマゼンタ）。各スライドの右下には、my room でそのデータを出しているパネルへのリンク（`https://takasa5.github.io/my_room/?item=<id>`）を付ける。窓が `window`（Swarm）、時計が `clock`（睡眠）、オーディオが `audio`（ライブ）。
+文言や構図は `tools/build.mjs` に直接書いてある。テーマごとに色と構図を変える（家 = 青と黄のドーナツ、遠出 = ライムに写真、寝た夜 = 月、寝られなかった夜 = 同じ位置に太陽、ライブ = 黒とマゼンタ、映画 = 赤黒に最高評価のポスターと流れるフィルム、本 = 生成りに表紙を全部）。各スライドの右下には、my room でそのデータを出しているパネルへのリンク（`https://takasa5.github.io/my_room/?item=<id>`）を付ける。窓が `window`（Swarm）、時計が `clock`（睡眠）、オーディオが `audio`（ライブ）、ポスターが `poster`（Filmarks）、本棚が `books`（ブクログ）。
 
 ## データの集め方
 
@@ -18,6 +18,8 @@
 | `sleep.js` | 睡眠（1 晩ごとの入眠・起床・睡眠時間） | my_room の `scripts/fetch/sleep.ts` を、書き出し先だけ変えて週数を 51 にして動かす。トークンは手元の `my_google_health/.env` の `GOOGLE_*`。記録は 2026-05-26 から |
 | `lives.json` | `{ lives: [["MM.DD", 公演名, 会場], ...], top: [[アーティスト, 回数], ...] }` | Notion のライブ履歴（データソース `collection://3b83cdf7-c025-4d48-ae56-0f3baef5e50d`）の、その年の行。Notion の connector で取る。`top` は Artists を数えて手で書く |
 | `swarm.json` | 家にいた日・近所だけの日・一番遠く | 下の Swarm の手順 |
+| `films.json` | `[{ date: "MM.DD", title, score, image }]` | Filmarks（ユーザー `tks5`）のマーク。一覧（`/users/tks5?page=N`）のカードの `#mark-<id>` から `/movies/<作品>/reviews/<id>` を開くと、`c-media__date` にマークした日がある（感想なしのマークも開ける）。ポスターは一覧のカードの画像（`fitpad/300/420`）。一番点の高いものが大きく出る |
+| `books.json` | `[{ date: "MM.DD", title, author, image }]` | ブクログ（`takasa5`）の「読み終わった」を読了日順で開き、その年の分。表紙は本棚の画像 |
 | `photo.jpg` | 一番遠くのスライドの写真 | 本人にもらう。縦長に切り抜き、EXIF（位置情報）を落として保存する。人が写り込んでいないか目で確かめる |
 
 ### Swarm（家にいた日・一番遠く）
@@ -41,3 +43,6 @@ Foursquare のトークンは my_room の Secret（`FOURSQUARE_TOKEN`）にし�
 * 住んでいる市区町村、家の座標、日ごとの在宅の記録（`homeFlags`）は、ページにもコミットにも出さない
 * `data/`、秘密鍵、トークン、復号したチェックインはコミットしない
 * 写真は EXIF を落としてから埋め込む
+* ポスターと表紙は埋め込まず、Filmarks・ブクログの画像を直接参照する（my room と同じ）
+
+この環境（クラウド）からは Filmarks・ブクログ・github.io に繋がらないので、ページを読むのも、できたページの見た目を確かめるのも、Mac の Claude のブラウザでやる

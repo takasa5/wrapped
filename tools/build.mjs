@@ -5,6 +5,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 const [year, dir, out] = process.argv.slice(2);
 if (!year || !dir || !out) throw new Error("使い方: node tools/build.mjs <年> <データのフォルダ> <出力の html>");
 const sleepPath = `${dir}/sleep.js`, swarmPath = `${dir}/swarm.json`, livesPath = `${dir}/lives.json`;
+const films = JSON.parse(readFileSync(`${dir}/films.json`, "utf8"));   // [{ date: "MM.DD", title, score, image }]（Filmarks のマーク）
+const books = JSON.parse(readFileSync(`${dir}/books.json`, "utf8"));   // [{ date: "MM.DD", title, author, image }]（ブクログの読み終わった本）
+const best = films.reduce((a, c) => (c.score > a.score ? c : a));
+const rest = films.filter((f) => f !== best);
 const w = {}; new Function("window", readFileSync(sleepPath, "utf8"))(w);
 const S = w.SLEEP, st = Date.parse(S.start);
 const all = S.nights.map((n, i) => ({ d: new Date(st + i * 864e5).toISOString().slice(0, 10), n })).filter((r) => r.d.startsWith(year));
@@ -83,6 +87,19 @@ const slides = [
   <ul class="tix" style="--rows:${lives.length}">${lives.map(([d, t, v], i) => `<li><time>${d}</time><span class="t">${esc(t)}</span><small>${esc(v)}</small><em>${String(i + 1).padStart(2, "0")}</em></li>`).join("")}</ul>
   <a class="src" href="https://takasa5.github.io/my_room/?item=audio" target="_blank" rel="noopener">my room / オーディオ（ライブ） ↗</a>
 </section>`,
+`<section class="s film">
+  <p class="kick">06 / 映画</p>
+  <div class="mega">${films.length}<span>FILMS</span></div>
+  <figure class="best"><img src="${esc(best.image)}" alt="${esc(best.title)}" referrerpolicy="no-referrer"><figcaption><b>BEST ★${best.score.toFixed(1)}</b><span>${esc(best.title)}</span><small>${best.date}</small></figcaption></figure>
+  <div class="reel"><div class="track" style="--n:${rest.length}">${[...rest, ...rest].map((f) => `<div class="pf"><img src="${esc(f.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★${f.score.toFixed(1)}</span></div>`).join("")}</div></div>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=poster" target="_blank" rel="noopener">my room / ポスター（Filmarks） ↗</a>
+</section>`,
+`<section class="s book">
+  <p class="kick">07 / 本</p>
+  <div class="mega">${books.length}<span>BOOKS</span></div>
+  <ul class="shelf" style="--rows:${Math.ceil(books.length / 3)}">${books.map((b, i) => `<li style="--r:${[-3, 2, -1, 3, -2, 1][i % 6]}deg"><img src="${esc(b.image)}" alt="" referrerpolicy="no-referrer"><time>${b.date}</time><span>${esc(b.title)}</span></li>`).join("")}</ul>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=books" target="_blank" rel="noopener">my room / 本棚（ブクログ） ↗</a>
+</section>`,
 `<section class="s sum">
   <p class="kick">${year} — SUMMARY</p>
   <div class="tiles">
@@ -91,6 +108,8 @@ const slides = [
     <div class="t3"><small>一番寝た夜</small><b>${lh}:${String(lm).padStart(2, "0")}</b><i>${dot(longest.d)}</i></div>
     <div class="t4"><small>寝られなかった夜</small><b>${sh}:${String(sm).padStart(2, "0")}</b><i>${dot(shortest.d)}</i></div>
     <div class="t5"><small>ライブ</small><b>${lives.length}</b><i>shows</i></div>
+    <div class="t6"><small>映画</small><b>${films.length}</b><i>films</i></div>
+    <div class="t7"><small>本</small><b>${books.length}</b><i>books</i></div>
   </div>
   <p class="foot">see you in ${Number(year) + 1}.</p>
   <a class="src" href="https://takasa5.github.io/my_room/" target="_blank" rel="noopener">my room ↗</a>
@@ -214,17 +233,46 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .tix small { grid-row: 3; font-size: min(2.5cqw, 1.5cqh); opacity: .7; line-height: 1.35; }
 .tix em { display: none; }
 .live .src { background: #0a0a0a; }
+/* film */
+.film { background: radial-gradient(130% 70% at 50% 0, #4a0a12 0, #12030a 65%); color: #fff; padding-bottom: 6cqh; }
+.film .mega { color: #ffcc33; font-size: 24cqw; margin: 2cqh 0 0 -1cqw; }
+.film .mega span { font-size: 4cqw; }
+.best { position: relative; margin: 1cqh auto 0; width: 50cqw; flex: 0 0 auto; transform: rotate(-3deg); }
+.best img { width: 100%; aspect-ratio: 300 / 420; object-fit: cover; display: block; box-shadow: 0 2cqw 6cqw rgba(0,0,0,.6), 0 0 0 1.2cqw #fff; background: #2a0d12; }
+.best figcaption { position: absolute; left: 34cqw; top: 6cqh; width: 40cqw; transform: rotate(5deg); }
+.best b { display: inline-block; font: 800 4.4cqw "JB", monospace; background: #ffcc33; color: #12030a; padding: .2em .45em; }
+.best span { display: block; margin-top: 1.4cqh; font-size: 4.4cqw; font-weight: 900; line-height: 1.25; text-shadow: 0 .4cqw 1.6cqw #000; }
+.best small { display: block; margin-top: .6cqh; font: 700 3cqw "JB", monospace; color: #ffcc33; }
+.reel { margin: auto -7cqw 0; overflow: hidden; padding: 1.4cqh 0; background: #000; border-block: 1.2cqw dashed #2a0d12; }
+.track { display: flex; gap: 2.4cqw; width: max-content; }
+.s.on .track { animation: reel calc(var(--n) * 2.6s) linear infinite; }
+@keyframes reel { to { transform: translateX(-50%); } }
+.pf { position: relative; width: 19cqw; flex: 0 0 auto; }
+.pf img { width: 100%; aspect-ratio: 300 / 420; object-fit: cover; display: block; background: #2a0d12; }
+.pf span { position: absolute; right: 0; bottom: 0; font: 800 2.6cqw "JB", monospace; background: rgba(0,0,0,.78); color: #ffcc33; padding: .15em .35em; }
+.film .src { background: #12030a; }
+
+/* book */
+.book { background: #efe6d2; color: #1f3a2e; padding-bottom: 6cqh; }
+.book .mega { font-size: 22cqw; margin: 2cqh 0 2cqh -1cqw; }
+.book .mega span { font-size: 4.4cqw; }
+.shelf { list-style: none; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); gap: 2.4cqh 4cqw; }
+.shelf li { min-height: 0; display: flex; flex-direction: column; align-items: center; text-align: center; transform: rotate(var(--r)); }
+.shelf img { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; box-shadow: 0 1cqw 2.4cqw rgba(31,58,46,.35); background: #d9cdb3; }
+.shelf time { font: 800 2.8cqw "JB", monospace; margin-top: .8cqh; }
+.shelf span { font-size: 2.5cqw; font-weight: 700; line-height: 1.3; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
 /* summary */
 .sum { background: #f4f1ea; color: #0a0a0a; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 3cqh; flex: 1; max-height: 70cqh; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 2cqw; margin-top: 3cqh; flex: 1; min-height: 0; }
 .tiles > div { padding: 3cqw; display: flex; flex-direction: column; border-radius: 2cqw; }
 .tiles small { font-size: 3cqw; font-weight: 700; }
-.tiles b { font-family: "JB", monospace; font-size: 15cqw; line-height: 1; margin-top: auto; letter-spacing: -.05em; }
+.tiles b { font-family: "JB", monospace; font-size: min(13cqw, 6.4cqh); line-height: 1; margin-top: auto; letter-spacing: -.05em; }
 .tiles i { font-family: "JB", monospace; font-style: normal; font-size: 3cqw; font-weight: 700; }
 .t1 { background: #3b1cff; color: #e9ff3b; } .t2 { background: #c6ff00; }
 .t3 { background: #070a1f; color: #ffd84a; } .t4 { background: #ff2d6f; }
 .t5 { background: #0a0a0a; color: #ff3df2; grid-column: 1 / -1; }
-.t5 b { font-size: 20cqw; }
+.t6 { background: #1a0508; color: #ffcc33; } .t7 { background: #e9dfc8; color: #1f3a2e; }
 
 .src { position: absolute; z-index: 7; right: 4cqw; bottom: 2.2cqh; font: 700 2.5cqw "JB", "Hiragino Sans", monospace; letter-spacing: .06em; color: inherit; opacity: .75; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .1em; }
 .src:hover { opacity: 1; }

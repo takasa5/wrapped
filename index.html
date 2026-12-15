@@ -115,17 +115,46 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .tix small { grid-row: 3; font-size: min(2.5cqw, 1.5cqh); opacity: .7; line-height: 1.35; }
 .tix em { display: none; }
 .live .src { background: #0a0a0a; }
+/* film */
+.film { background: radial-gradient(130% 70% at 50% 0, #4a0a12 0, #12030a 65%); color: #fff; padding-bottom: 6cqh; }
+.film .mega { color: #ffcc33; font-size: 24cqw; margin: 2cqh 0 0 -1cqw; }
+.film .mega span { font-size: 4cqw; }
+.best { position: relative; margin: 1cqh auto 0; width: 50cqw; flex: 0 0 auto; transform: rotate(-3deg); }
+.best img { width: 100%; aspect-ratio: 300 / 420; object-fit: cover; display: block; box-shadow: 0 2cqw 6cqw rgba(0,0,0,.6), 0 0 0 1.2cqw #fff; background: #2a0d12; }
+.best figcaption { position: absolute; left: 34cqw; top: 6cqh; width: 40cqw; transform: rotate(5deg); }
+.best b { display: inline-block; font: 800 4.4cqw "JB", monospace; background: #ffcc33; color: #12030a; padding: .2em .45em; }
+.best span { display: block; margin-top: 1.4cqh; font-size: 4.4cqw; font-weight: 900; line-height: 1.25; text-shadow: 0 .4cqw 1.6cqw #000; }
+.best small { display: block; margin-top: .6cqh; font: 700 3cqw "JB", monospace; color: #ffcc33; }
+.reel { margin: auto -7cqw 0; overflow: hidden; padding: 1.4cqh 0; background: #000; border-block: 1.2cqw dashed #2a0d12; }
+.track { display: flex; gap: 2.4cqw; width: max-content; }
+.s.on .track { animation: reel calc(var(--n) * 2.6s) linear infinite; }
+@keyframes reel { to { transform: translateX(-50%); } }
+.pf { position: relative; width: 19cqw; flex: 0 0 auto; }
+.pf img { width: 100%; aspect-ratio: 300 / 420; object-fit: cover; display: block; background: #2a0d12; }
+.pf span { position: absolute; right: 0; bottom: 0; font: 800 2.6cqw "JB", monospace; background: rgba(0,0,0,.78); color: #ffcc33; padding: .15em .35em; }
+.film .src { background: #12030a; }
+
+/* book */
+.book { background: #efe6d2; color: #1f3a2e; padding-bottom: 6cqh; }
+.book .mega { font-size: 22cqw; margin: 2cqh 0 2cqh -1cqw; }
+.book .mega span { font-size: 4.4cqw; }
+.shelf { list-style: none; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); gap: 2.4cqh 4cqw; }
+.shelf li { min-height: 0; display: flex; flex-direction: column; align-items: center; text-align: center; transform: rotate(var(--r)); }
+.shelf img { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; box-shadow: 0 1cqw 2.4cqw rgba(31,58,46,.35); background: #d9cdb3; }
+.shelf time { font: 800 2.8cqw "JB", monospace; margin-top: .8cqh; }
+.shelf span { font-size: 2.5cqw; font-weight: 700; line-height: 1.3; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
 /* summary */
 .sum { background: #f4f1ea; color: #0a0a0a; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 3cqh; flex: 1; max-height: 70cqh; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 2cqw; margin-top: 3cqh; flex: 1; min-height: 0; }
 .tiles > div { padding: 3cqw; display: flex; flex-direction: column; border-radius: 2cqw; }
 .tiles small { font-size: 3cqw; font-weight: 700; }
-.tiles b { font-family: "JB", monospace; font-size: 15cqw; line-height: 1; margin-top: auto; letter-spacing: -.05em; }
+.tiles b { font-family: "JB", monospace; font-size: min(13cqw, 6.4cqh); line-height: 1; margin-top: auto; letter-spacing: -.05em; }
 .tiles i { font-family: "JB", monospace; font-style: normal; font-size: 3cqw; font-weight: 700; }
 .t1 { background: #3b1cff; color: #e9ff3b; } .t2 { background: #c6ff00; }
 .t3 { background: #070a1f; color: #ffd84a; } .t4 { background: #ff2d6f; }
 .t5 { background: #0a0a0a; color: #ff3df2; grid-column: 1 / -1; }
-.t5 b { font-size: 20cqw; }
+.t6 { background: #1a0508; color: #ffcc33; } .t7 { background: #e9dfc8; color: #1f3a2e; }
 
 .src { position: absolute; z-index: 7; right: 4cqw; bottom: 2.2cqh; font: 700 2.5cqw "JB", "Hiragino Sans", monospace; letter-spacing: .06em; color: inherit; opacity: .75; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .1em; }
 .src:hover { opacity: 1; }
@@ -136,7 +165,7 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .hint { position: absolute; z-index: 6; bottom: 2cqh; left: 4cqw; text-align: left; font: 600 2.4cqw "JB", monospace; letter-spacing: .2em; color: rgba(0,0,0,.45); pointer-events: none; transition: opacity .4s; }
 </style></head><body>
 <div class="story" id="story">
-  <div class="bar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="bar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   <section class="s intro">
   <div class="stripe"></div>
   <p class="kick">MY ROOM — YEAR IN REVIEW</p>
@@ -189,6 +218,19 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
   <ul class="tix" style="--rows:11"><li><time>01.07</time><span class="t">ART-SCHOOL TRIBUTE LIVE</span><small>Spotify O-EAST</small><em>01</em></li><li><time>02.07</time><span class="t">TOMOE 2026</span><small>恵比寿LIQUIDROOM</small><em>02</em></li><li><time>05.24</time><span class="t">odol “slow blink”</span><small>WWW X</small><em>03</em></li><li><time>05.29</time><span class="t">People In The Box 初夏の社員研修</span><small>Spotify O-EAST</small><em>04</em></li><li><time>06.04</time><span class="t">THE NOVEMBERS 合奏する、エンジン</span><small>Zepp DiverCity</small><em>05</em></li><li><time>06.07</time><span class="t">People In The Box 追加研修</span><small>渋谷CLUB QUATTRO</small><em>06</em></li><li><time>07.17</time><span class="t">SAKANAMON “着陸”ツアー</span><small>渋谷eggman</small><em>07</em></li><li><time>09.12</time><span class="t">odol × Ryu Matsuyama “d r i f t”</span><small>東京キネマ倶楽部</small><em>08</em></li><li><time>11.01</time><span class="t">odol at COTTON CLUB</span><small>COTTON CLUB</small><em>09</em></li><li><time>11.20</time><span class="t">THE NOVEMBERS Your November</span><small>Spotify O-EAST</small><em>10</em></li><li><time>11.25</time><span class="t">People In The Box World Technique tour</span><small>恵比寿 The Garden Hall</small><em>11</em></li></ul>
   <a class="src" href="https://takasa5.github.io/my_room/?item=audio" target="_blank" rel="noopener">my room / オーディオ（ライブ） ↗</a>
 </section>
+<section class="s film">
+  <p class="kick">06 / 映画</p>
+  <div class="mega">12<span>FILMS</span></div>
+  <figure class="best"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/334nl184fnytcb2arlp2o8ktbjtp/_.jpg" alt="プロジェクト・ヘイル・メアリー" referrerpolicy="no-referrer"><figcaption><b>BEST ★4.6</b><span>プロジェクト・ヘイル・メアリー</span><small>03.20</small></figcaption></figure>
+  <div class="reel"><div class="track" style="--n:11"><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/juwans45vksd9w8txzb4xstwt8c3/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★3.7</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/3wbnbvvulg6mrh1kehkpy9tpdead/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.1</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/2btg7y4xxkk4yihae5xuuh1klt65/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★3.8</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/8uvgse5x52nxqrrm7457fz6z2nm6/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★3.9</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/s4lchnk2ov87186ulbmmdsx073lp/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.0</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/8qeyn29vaozfio6igr6a2ak0dtot/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.1</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/ptp1z16zqtmua15wvqw1009i93e5/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.0</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/d5jdmv26i5zuvgf3qy2hxxmnib0p/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★3.9</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/7b3xc1gldod82e6cofjifgi2orqs/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.0</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/1fzxyfhywshm12m5opb5agd8klbd/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.1</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/3d018w3nu6rn94vpltpl4dr8ny2n/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.3</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/juwans45vksd9w8txzb4xstwt8c3/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★3.7</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/3wbnbvvulg6mrh1kehkpy9tpdead/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.1</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/2btg7y4xxkk4yihae5xuuh1klt65/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★3.8</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/8uvgse5x52nxqrrm7457fz6z2nm6/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★3.9</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/s4lchnk2ov87186ulbmmdsx073lp/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.0</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/8qeyn29vaozfio6igr6a2ak0dtot/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.1</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/ptp1z16zqtmua15wvqw1009i93e5/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.0</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/d5jdmv26i5zuvgf3qy2hxxmnib0p/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★3.9</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/7b3xc1gldod82e6cofjifgi2orqs/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.0</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/1fzxyfhywshm12m5opb5agd8klbd/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.1</span></div><div class="pf"><img src="https://d2ueuvlup6lbue.cloudfront.net/variants/production/store/fitpad/300/420/3d018w3nu6rn94vpltpl4dr8ny2n/_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★4.3</span></div></div></div>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=poster" target="_blank" rel="noopener">my room / ポスター（Filmarks） ↗</a>
+</section>
+<section class="s book">
+  <p class="kick">07 / 本</p>
+  <div class="mega">6<span>BOOKS</span></div>
+  <ul class="shelf" style="--rows:2"><li style="--r:-3deg"><img src="https://image.st-booklog.jp/c0VlZFVORG9BTkpuNVFDSkZJZlFZQT09.jpg" alt="" referrerpolicy="no-referrer"><time>01.03</time><span>円 劉慈欣短篇集</span></li><li style="--r:2deg"><img src="https://image.st-booklog.jp/UVNhR25yTENuditBWjAwU0NxR0tuUT09.jpg" alt="" referrerpolicy="no-referrer"><time>05.01</time><span>ダクダデイラ</span></li><li style="--r:-1deg"><img src="https://image.st-booklog.jp/V3lzWm1VRWJEbTFUbHhEWldydmg4UT09.jpg" alt="" referrerpolicy="no-referrer"><time>06.19</time><span>惑星語書店</span></li><li style="--r:3deg"><img src="https://image.st-booklog.jp/OGQ2ejZpZGVLZ3k5UHBEVFluTk96UT09.jpg" alt="" referrerpolicy="no-referrer"><time>07.27</time><span>恐怖とSF</span></li><li style="--r:-2deg"><img src="https://m.media-amazon.com/images/I/41LqKgZbUsL._SL500_.jpg" alt="" referrerpolicy="no-referrer"><time>09.13</time><span>仕事なんか生きがいにするな</span></li><li style="--r:1deg"><img src="https://image.st-booklog.jp/ZFo5WGE3dUxTSnF5Y0xCc2dhdUxuZz09.jpg" alt="" referrerpolicy="no-referrer"><time>12.14</time><span>チームトポロジー</span></li></ul>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=books" target="_blank" rel="noopener">my room / 本棚（ブクログ） ↗</a>
+</section>
 <section class="s sum">
   <p class="kick">2026 — SUMMARY</p>
   <div class="tiles">
@@ -197,6 +239,8 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
     <div class="t3"><small>一番寝た夜</small><b>8:30</b><i>10.16</i></div>
     <div class="t4"><small>寝られなかった夜</small><b>3:55</b><i>11.9</i></div>
     <div class="t5"><small>ライブ</small><b>11</b><i>shows</i></div>
+    <div class="t6"><small>映画</small><b>12</b><i>films</i></div>
+    <div class="t7"><small>本</small><b>6</b><i>books</i></div>
   </div>
   <p class="foot">see you in 2027.</p>
   <a class="src" href="https://takasa5.github.io/my_room/" target="_blank" rel="noopener">my room ↗</a>
