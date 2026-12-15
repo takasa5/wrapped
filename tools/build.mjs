@@ -49,9 +49,8 @@ const slides = [
     <div class="c"><b>${sw.homeDays}</b><span>/ ${sw.homeFlags.length} DAYS</span></div>
     <em>${Math.round(sw.homeDays / sw.homeFlags.length * 100)}%</em>
   </div>
-  <p class="legend"><span><i class="a"></i>家 ${sw.homeDays}</span><span><i class="n"></i>近所だけ ${sw.nearDays}</span><span><i class="b"></i>遠出 ${sw.homeFlags.length - sw.homeDays - sw.nearDays}</span></p>
+  <p class="legend"><span><i class="a"></i>家 ${sw.homeDays}<small>days</small></span><span><i class="n"></i>家から${sw.nearKm}km以内 ${sw.nearDays}<small>days</small></span><span><i class="b"></i>遠出 ${sw.homeFlags.length - sw.homeDays - sw.nearDays}<small>days</small></span></p>
   <p class="line">いちばん長い籠城は <b>${sw.streak.from} → ${sw.streak.to}</b>、<span style="white-space:nowrap">${sw.streak.days} 日間。</span></p>
-  <p class="note">家 = チェックインが 1 件もなかった日。近所だけ = どのチェックインも家から ${sw.nearKm} km 以内だった日（${sw.range}）</p>
   <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / window ↗</a>
 </section>`,
 `<section class="s far">
@@ -177,7 +176,9 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .donut em { position: absolute; right: -3cqw; top: -1cqh; font: 800 9cqw "JB", monospace; font-style: normal; background: #e9ff3b; color: #3b1cff; padding: .1em .35em; transform: rotate(8deg); }
 .legend { margin-top: 3cqh; font-size: 3.4cqw; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 1.5cqw; }
 .legend i { display: inline-block; width: 3cqw; height: 3cqw; border-radius: 50%; }
-.legend span { display: inline-flex; align-items: center; gap: 1.2cqw; margin-right: 3.5cqw; }
+.legend { flex-wrap: wrap; row-gap: 1cqh; }
+.legend span { display: inline-flex; align-items: center; gap: 1.2cqw; margin-right: 3.5cqw; white-space: nowrap; }
+.legend small { font: 700 2.6cqw "JB", monospace; margin-left: .3em; opacity: .8; }
 .legend .a { background: #e9ff3b; } .legend .n { background: #b9a6ff; } .legend .b { background: rgba(255,255,255,.3); }
 .home .line { color: #fff; } .home .line b { color: #e9ff3b; }
 .home .note { color: #fff; }
