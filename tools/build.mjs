@@ -52,7 +52,7 @@ const slides = [
   <p class="legend"><span><i class="a"></i>家 ${sw.homeDays}</span><span><i class="n"></i>近所だけ ${sw.nearDays}</span><span><i class="b"></i>遠出 ${sw.homeFlags.length - sw.homeDays - sw.nearDays}</span></p>
   <p class="line">いちばん長い籠城は <b>${sw.streak.from} → ${sw.streak.to}</b>、<span style="white-space:nowrap">${sw.streak.days} 日間。</span></p>
   <p class="note">家 = チェックインが 1 件もなかった日。近所だけ = どのチェックインも家から ${sw.nearKm} km 以内だった日（${sw.range}）</p>
-  <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / 窓（Swarm） ↗</a>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / window ↗</a>
 </section>`,
 `<section class="s far">
   <p class="kick">02 / 一番遠くまで</p>
@@ -60,7 +60,7 @@ const slides = [
   <div class="mega">${sw.far.km}<span>KM</span></div>
   <p class="line"><b>${dot(sw.far.date)}</b> ${esc(sw.far.place)}・${esc(sw.far.name)}。${sw.far.note ? `<br>${esc(sw.far.note)}` : ""}</p>
   <p class="note">家からの直線距離</p>
-  <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / 窓（Swarm） ↗</a>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / window ↗</a>
 </section>`,
 `<section class="s deep">
   <p class="kick">03 / 一番寝た夜</p>
@@ -69,7 +69,7 @@ const slides = [
   <p class="line"><b>${dot(longest.d)}</b> の夜。${clock(longest.n[0])} に落ちて ${clock(longest.n[1])} に目が覚めた。</p>
   <div class="bars">${bar(longest, "on")}</div>
   <p class="note">平均 ${Math.floor(avg / 60)}h${avg % 60}m ／ 記録は ${dot(rec[0].d)} から ${has.length} 晩</p>
-  <a class="src" href="https://takasa5.github.io/my_room/?item=clock" target="_blank" rel="noopener">my room / 時計（睡眠） ↗</a>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=clock" target="_blank" rel="noopener">my room / clock ↗</a>
 </section>`,
 `<section class="s awake">
   <p class="kick">04 / 寝られなかった夜</p>
@@ -78,27 +78,27 @@ const slides = [
   <p class="big-line">朝 ${clock(shortest.n[0])} に<br>やっと寝た。</p>
   <p class="line"><b>${dot(shortest.d)}</b> の夜。起きたのは ${clock(shortest.n[1])}。</p>
   <div class="bars">${bar(shortest, "on")}</div>
-  <a class="src" href="https://takasa5.github.io/my_room/?item=clock" target="_blank" rel="noopener">my room / 時計（睡眠） ↗</a>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=clock" target="_blank" rel="noopener">my room / clock ↗</a>
 </section>`,
 `<section class="s live">
   <p class="kick">05 / ライブ</p>
   <div class="head"><div class="mega">${lives.length}<span>SHOWS</span></div>
   <ol class="top">${top.map(([a, n], i) => `<li><em>${i + 1}</em><span>${esc(a)}</span><b>×${n}</b></li>`).join("")}</ol></div>
   <ul class="tix" style="--rows:${lives.length}">${lives.map(([d, t, v], i) => `<li><time>${d}</time><span class="t">${esc(t)}</span><small>${esc(v)}</small><em>${String(i + 1).padStart(2, "0")}</em></li>`).join("")}</ul>
-  <a class="src" href="https://takasa5.github.io/my_room/?item=audio" target="_blank" rel="noopener">my room / オーディオ（ライブ） ↗</a>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=audio" target="_blank" rel="noopener">my room / audio ↗</a>
 </section>`,
 `<section class="s film">
   <p class="kick">06 / 映画</p>
   <div class="mega">${films.length}<span>FILMS</span></div>
   <figure class="best"><img src="${esc(best.image)}" alt="${esc(best.title)}" referrerpolicy="no-referrer"><figcaption><b>BEST ★${best.score.toFixed(1)}</b><span>${esc(best.title)}</span><small>${best.date}</small></figcaption></figure>
   <div class="reel"><div class="track" style="--n:${rest.length}">${[...rest, ...rest].map((f) => `<div class="pf"><img src="${esc(f.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>★${f.score.toFixed(1)}</span></div>`).join("")}</div></div>
-  <a class="src" href="https://takasa5.github.io/my_room/?item=poster" target="_blank" rel="noopener">my room / ポスター（Filmarks） ↗</a>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=poster" target="_blank" rel="noopener">my room / poster ↗</a>
 </section>`,
 `<section class="s book">
   <p class="kick">07 / 本</p>
   <div class="mega">${books.length}<span>BOOKS</span></div>
   <ul class="shelf" style="--rows:${Math.ceil(books.length / 3)}">${books.map((b, i) => `<li style="--r:${[-3, 2, -1, 3, -2, 1][i % 6]}deg"><img src="${esc(b.image)}" alt="" referrerpolicy="no-referrer"><time>${b.date}</time><span>${esc(b.title)}</span></li>`).join("")}</ul>
-  <a class="src" href="https://takasa5.github.io/my_room/?item=books" target="_blank" rel="noopener">my room / 本棚（ブクログ） ↗</a>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=books" target="_blank" rel="noopener">my room / books ↗</a>
 </section>`,
 `<section class="s sum">
   <p class="kick">${year} — SUMMARY</p>
