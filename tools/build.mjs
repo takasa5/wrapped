@@ -132,7 +132,10 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .bar i b { display: block; height: 100%; width: 0; background: #fff; }
 .bar i.done b { width: 100%; }
 .bar i.now b { animation: fill var(--dur) linear forwards; }
-.story.paused .bar i.now b { animation-play-state: paused; }
+.story.paused *, .story.paused *::after { animation-play-state: paused !important; }
+#pp { position: absolute; z-index: 8; top: 4.2cqh; right: 3cqw; width: 9cqw; height: 9cqw; border: 0; border-radius: 50%; background: rgba(0,0,0,.28); color: #fff; font: 700 3.2cqw "JB", monospace; letter-spacing: -.1em; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+#pp:focus-visible { outline: 2px solid #fff; }
+.nav button { -webkit-touch-callout: none; -webkit-user-select: none; touch-action: manipulation; }
 @keyframes fill { to { width: 100%; } }
 .s { position: absolute; inset: 0; padding: 9cqh 7cqw 7cqh; display: flex; flex-direction: column; opacity: 0; pointer-events: none; }
 .s.on { opacity: 1; pointer-events: auto; }
@@ -286,24 +289,46 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
   <div class="bar">${slides.map(() => "<i><b></b></i>").join("")}</div>
   ${slides.join("\n")}
   <div class="nav"><button aria-label="前へ" id="prev"></button><button aria-label="次へ" id="next"></button></div>
+  <button id="pp" aria-label="一時停止">❚❚</button>
   <div class="hint" id="hint">TAP →</div>
 </div>
 <script>
-const story = document.getElementById("story");
+const story = document.getElementById("story"), pp = document.getElementById("pp");
 const ss = [...story.querySelectorAll(".s")], bars = [...story.querySelectorAll(".bar i")];
-const DUR = 6500; let i = 0, t, left = DUR, started = 0;
+const DUR = 6500; let i = 0, t, left = DUR, started = 0, paused = false;
 story.style.setProperty("--dur", DUR + "ms");
+const last = () => i === ss.length - 1;
+function arm() { clearTimeout(t); started = Date.now(); if (!last()) t = setTimeout(() => show(i + 1), left); }
 function show(n) {
   i = Math.max(0, Math.min(ss.length - 1, n));
   ss.forEach((s, k) => s.classList.toggle("on", k === i));
   bars.forEach((b, k) => { b.className = k < i ? "done" : k === i ? "now" : ""; const x = b.firstChild; x.style.animation = "none"; x.offsetWidth; x.style.animation = ""; });
-  clearTimeout(t); left = DUR; started = Date.now();
-  if (i < ss.length - 1) t = setTimeout(() => show(i + 1), DUR); else bars[i].className = "done";
+  left = DUR; clearTimeout(t);
+  if (last()) bars[i].className = "done"; else if (!paused) arm();
   if (i > 0) document.getElementById("hint").style.opacity = 0;
 }
-document.getElementById("next").onclick = () => show(i + 1);
-document.getElementById("prev").onclick = () => show(i - 1);
-addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === " ") show(i + 1); if (e.key === "ArrowLeft") show(i - 1); });
+// 一時停止: 右上のボタン・スペースキーで切り替え、長押しのあいだも止める
+function setPaused(p) {
+  if (p === paused) return;
+  paused = p; story.classList.toggle("paused", p);
+  pp.textContent = p ? "▶" : "❚❚"; pp.setAttribute("aria-label", p ? "再生" : "一時停止");
+  if (p) { clearTimeout(t); left = Math.max(0, left - (Date.now() - started)); } else arm();
+}
+pp.onclick = (e) => { e.stopPropagation(); setPaused(!paused); };
+let holdT, held = false, holdWas = false;
+for (const id of ["prev", "next"]) {
+  const el = document.getElementById(id);
+  el.addEventListener("pointerdown", () => { held = false; holdWas = paused; holdT = setTimeout(() => { held = true; setPaused(true); }, 220); });
+  el.addEventListener("pointerup", () => { clearTimeout(holdT); if (held && !holdWas) setPaused(false); });
+  el.addEventListener("pointerleave", () => { clearTimeout(holdT); if (held && !holdWas) setPaused(false); held = false; });
+  el.addEventListener("click", () => { if (held) { held = false; return; } show(i + (id === "next" ? 1 : -1)); });
+  el.addEventListener("contextmenu", (e) => e.preventDefault());
+}
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") show(i + 1);
+  if (e.key === "ArrowLeft") show(i - 1);
+  if (e.key === " ") { e.preventDefault(); setPaused(!paused); }
+});
 show(Number(new URLSearchParams(location.search).get("s")) || 0);
 </script>
 </body></html>`;
