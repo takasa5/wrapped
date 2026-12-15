@@ -1,0 +1,45 @@
+# my_room に一時的に置いて、その年の Swarm のチェックインを取ってくる workflow の雛形（使い方は CLAUDE.md）。
+# トークンは my_room の Secret（FOURSQUARE_TOKEN）にしかないので、my_room の作業用ブランチに置いて push で動かす。
+# 公開リポジトリのログに出るので、中身は手元で作った公開鍵で暗号化してから出す。集計が済んだら、実行ログを消してブランチを main に戻す。
+# actions.lock には書き足さない（uses のない workflow を空のリストで載せると startup_failure になる）。
+name: wrapped export (temporary)
+
+on:
+  push:
+    branches: [BRANCH]          # ← 作業用ブランチ
+
+permissions: {}
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Export check-ins (encrypted)
+        env:
+          FOURSQUARE_TOKEN: ${{ secrets.FOURSQUARE_TOKEN }}
+          YEAR: "YYYY"          # ← 集計する年
+          PUBKEY: |
+            PASTE_PUBLIC_KEY_HERE
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$(mktemp -d)"
+          printf '%s\n' "$PUBKEY" > pub.pem
+          after=$(date -d "${YEAR}-01-01T00:00:00+09:00" +%s)
+          echo '[]' > all.json
+          for i in $(seq 0 15); do
+            curl -sSf -G "https://api.foursquare.com/v2/users/self/checkins" \
+              --data-urlencode "oauth_token=$FOURSQUARE_TOKEN" -d v=20261208 -d limit=250 -d offset=$((i*250)) \
+              -d afterTimestamp=$after -d sort=newestfirst -H "User-Agent: my_room" -o page.json
+            jq '[.response.checkins.items[] | {t: .createdAt, tz: .timeZoneOffset, name: .venue.name, cat: (.venue.categories[0].name // ""), lat: .venue.location.lat, lng: .venue.location.lng, city: (.venue.location.city // ""), state: (.venue.location.state // ""), country: (.venue.location.cc // "")}]' page.json > items.json
+            jq -s 'add' all.json items.json > next.json && mv next.json all.json
+            echo "page $i"
+            [ "$(jq length items.json)" -lt 250 ] && break
+          done
+          gzip -9 all.json
+          openssl rand -out k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:k.bin -in all.json.gz -out data.enc
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -in k.bin -out k.enc
+          echo "KEY_BEGIN"; base64 -w 0 k.enc; echo; echo "KEY_END"
+          echo "DATA_BEGIN"; base64 -w 0 data.enc; echo; echo "DATA_END"
