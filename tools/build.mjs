@@ -39,7 +39,7 @@ const slides = [
   <div class="stripe"></div>
   <p class="kick">MY ROOM — YEAR IN REVIEW</p>
   <h1>${year.slice(0, 2)}<br>${year.slice(2)}</h1>
-  <p class="foot">家にいた日、遠くへ行った日、<br>眠った夜、鳴っていた夜。</p>
+  <p class="foot">${year}年のまとめ</p>
   <a class="src" href="https://takasa5.github.io/my_room/" target="_blank" rel="noopener">my room ↗</a>
 </section>`,
 `<section class="s home">
