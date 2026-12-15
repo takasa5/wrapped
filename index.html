@@ -95,17 +95,26 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .awake .bars { color: #14000a; }
 
 /* live */
-.live { background: #0a0a0a; color: #fff; }
-.live .mega { color: #ff3df2; font-size: 40cqw; margin-bottom: 1cqh; }
-.live .top { list-style: none; border-top: 2px solid #fff; }
-.live .top li { display: grid; grid-template-columns: 8cqw 1fr auto; align-items: baseline; padding: 1.1cqh 0; border-bottom: 2px solid #fff; font-size: 5.2cqw; font-weight: 800; }
+.live { background: #0a0a0a; color: #fff; padding-bottom: 6cqh; }
+.live .head { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 4cqw; margin-top: 2cqh; }
+.live .mega { color: #ff3df2; font-size: 30cqw; margin: 0 0 0 -1cqw; }
+.live .mega span { font-size: 4.4cqw; margin: 1cqh 0 0 1cqw; }
+.live .top { list-style: none; border-top: 2px solid #fff; margin-bottom: 1cqh; }
+.live .top li { display: grid; grid-template-columns: 5cqw 1fr auto; gap: 1cqw; align-items: baseline; padding: .9cqh 0; border-bottom: 2px solid #fff; font-size: 3.6cqw; font-weight: 800; }
+.live .top span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .live .top em { font-family: "JB", monospace; font-style: normal; color: #ff3df2; }
-.live .top b { font-family: "JB", monospace; }
-.tix { list-style: none; margin-top: 2.2cqh; columns: 1; font-size: 2.6cqw; }
-.tix li { display: grid; grid-template-columns: 10cqw 1fr; padding: .45cqh 0; border-bottom: 1px dashed rgba(255,255,255,.25); }
-.tix time { font-family: "JB", monospace; color: #ff3df2; font-weight: 700; }
-.tix small { opacity: .55; margin-left: 1.5cqw; }
+.live .top b { font-family: "JB", monospace; color: #ff3df2; }
 
+.tix { list-style: none; flex: 1; min-height: 0; margin-top: 2.5cqh; display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); gap: .9cqh; }
+.tix li { position: relative; min-height: 0; overflow: hidden; background: #ff3df2; color: #0a0a0a; display: grid; grid-template-columns: 17% 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 3cqw; padding: 0 4cqw 0 0;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 1.4cqw, #000 1.5cqw) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 1.4cqw, #000 1.5cqw) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle at 0 50%, transparent 1.4cqw, #000 1.5cqw) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 1.4cqw, #000 1.5cqw) right / 51% 100% no-repeat; }
+.tix time { grid-column: 1; grid-row: 1 / -1; display: grid; place-items: center; font: 800 min(4cqw, 2.4cqh)/1 "JB", monospace; letter-spacing: -.03em; border-right: 2px dashed rgba(10,10,10,.45); padding-left: 1.8cqw; }
+.tix .t, .tix small { grid-column: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tix .t { grid-row: 2; font-size: min(3.2cqw, 1.9cqh); font-weight: 800; line-height: 1.35; }
+.tix small { grid-row: 3; font-size: min(2.5cqw, 1.5cqh); opacity: .7; line-height: 1.35; }
+.tix em { display: none; }
+.live .src { background: #0a0a0a; }
 /* summary */
 .sum { background: #f4f1ea; color: #0a0a0a; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 3cqh; flex: 1; max-height: 70cqh; }
@@ -175,9 +184,9 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 </section>
 <section class="s live">
   <p class="kick">05 / ライブ</p>
-  <div class="mega">11<span>SHOWS</span></div>
-  <ol class="top"><li><em>1</em><span>THE NOVEMBERS</span><b>×4</b></li><li><em>2</em><span>People In The Box</span><b>×4</b></li><li><em>3</em><span>odol</span><b>×3</b></li></ol>
-  <ul class="tix"><li><time>01.07</time><span>ART-SCHOOL TRIBUTE LIVE<small>Spotify O-EAST</small></span></li><li><time>02.07</time><span>TOMOE 2026<small>恵比寿LIQUIDROOM</small></span></li><li><time>05.24</time><span>odol “slow blink”<small>WWW X</small></span></li><li><time>05.29</time><span>People In The Box 初夏の社員研修<small>Spotify O-EAST</small></span></li><li><time>06.04</time><span>THE NOVEMBERS 合奏する、エンジン<small>Zepp DiverCity</small></span></li><li><time>06.07</time><span>People In The Box 追加研修<small>渋谷CLUB QUATTRO</small></span></li><li><time>07.17</time><span>SAKANAMON “着陸”ツアー<small>渋谷eggman</small></span></li><li><time>09.12</time><span>odol × Ryu Matsuyama “d r i f t”<small>東京キネマ倶楽部</small></span></li><li><time>11.01</time><span>odol at COTTON CLUB<small>COTTON CLUB</small></span></li><li><time>11.20</time><span>THE NOVEMBERS Your November<small>Spotify O-EAST</small></span></li><li><time>11.25</time><span>People In The Box World Technique tour<small>恵比寿 The Garden Hall</small></span></li></ul>
+  <div class="head"><div class="mega">11<span>SHOWS</span></div>
+  <ol class="top"><li><em>1</em><span>THE NOVEMBERS</span><b>×4</b></li><li><em>2</em><span>People In The Box</span><b>×4</b></li><li><em>3</em><span>odol</span><b>×3</b></li></ol></div>
+  <ul class="tix" style="--rows:11"><li><time>01.07</time><span class="t">ART-SCHOOL TRIBUTE LIVE</span><small>Spotify O-EAST</small><em>01</em></li><li><time>02.07</time><span class="t">TOMOE 2026</span><small>恵比寿LIQUIDROOM</small><em>02</em></li><li><time>05.24</time><span class="t">odol “slow blink”</span><small>WWW X</small><em>03</em></li><li><time>05.29</time><span class="t">People In The Box 初夏の社員研修</span><small>Spotify O-EAST</small><em>04</em></li><li><time>06.04</time><span class="t">THE NOVEMBERS 合奏する、エンジン</span><small>Zepp DiverCity</small><em>05</em></li><li><time>06.07</time><span class="t">People In The Box 追加研修</span><small>渋谷CLUB QUATTRO</small><em>06</em></li><li><time>07.17</time><span class="t">SAKANAMON “着陸”ツアー</span><small>渋谷eggman</small><em>07</em></li><li><time>09.12</time><span class="t">odol × Ryu Matsuyama “d r i f t”</span><small>東京キネマ倶楽部</small><em>08</em></li><li><time>11.01</time><span class="t">odol at COTTON CLUB</span><small>COTTON CLUB</small><em>09</em></li><li><time>11.20</time><span class="t">THE NOVEMBERS Your November</span><small>Spotify O-EAST</small><em>10</em></li><li><time>11.25</time><span class="t">People In The Box World Technique tour</span><small>恵比寿 The Garden Hall</small><em>11</em></li></ul>
   <a class="src" href="https://takasa5.github.io/my_room/?item=audio" target="_blank" rel="noopener">my room / オーディオ（ライブ） ↗</a>
 </section>
 <section class="s sum">

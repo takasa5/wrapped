@@ -78,9 +78,9 @@ const slides = [
 </section>`,
 `<section class="s live">
   <p class="kick">05 / ライブ</p>
-  <div class="mega">${lives.length}<span>SHOWS</span></div>
-  <ol class="top">${top.map(([a, n], i) => `<li><em>${i + 1}</em><span>${esc(a)}</span><b>×${n}</b></li>`).join("")}</ol>
-  <ul class="tix">${lives.map(([d, t, v]) => `<li><time>${d}</time><span>${esc(t)}<small>${esc(v)}</small></span></li>`).join("")}</ul>
+  <div class="head"><div class="mega">${lives.length}<span>SHOWS</span></div>
+  <ol class="top">${top.map(([a, n], i) => `<li><em>${i + 1}</em><span>${esc(a)}</span><b>×${n}</b></li>`).join("")}</ol></div>
+  <ul class="tix" style="--rows:${lives.length}">${lives.map(([d, t, v], i) => `<li><time>${d}</time><span class="t">${esc(t)}</span><small>${esc(v)}</small><em>${String(i + 1).padStart(2, "0")}</em></li>`).join("")}</ul>
   <a class="src" href="https://takasa5.github.io/my_room/?item=audio" target="_blank" rel="noopener">my room / オーディオ（ライブ） ↗</a>
 </section>`,
 `<section class="s sum">
@@ -194,17 +194,26 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .awake .bars { color: #14000a; }
 
 /* live */
-.live { background: #0a0a0a; color: #fff; }
-.live .mega { color: #ff3df2; font-size: 40cqw; margin-bottom: 1cqh; }
-.live .top { list-style: none; border-top: 2px solid #fff; }
-.live .top li { display: grid; grid-template-columns: 8cqw 1fr auto; align-items: baseline; padding: 1.1cqh 0; border-bottom: 2px solid #fff; font-size: 5.2cqw; font-weight: 800; }
+.live { background: #0a0a0a; color: #fff; padding-bottom: 6cqh; }
+.live .head { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 4cqw; margin-top: 2cqh; }
+.live .mega { color: #ff3df2; font-size: 30cqw; margin: 0 0 0 -1cqw; }
+.live .mega span { font-size: 4.4cqw; margin: 1cqh 0 0 1cqw; }
+.live .top { list-style: none; border-top: 2px solid #fff; margin-bottom: 1cqh; }
+.live .top li { display: grid; grid-template-columns: 5cqw 1fr auto; gap: 1cqw; align-items: baseline; padding: .9cqh 0; border-bottom: 2px solid #fff; font-size: 3.6cqw; font-weight: 800; }
+.live .top span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .live .top em { font-family: "JB", monospace; font-style: normal; color: #ff3df2; }
-.live .top b { font-family: "JB", monospace; }
-.tix { list-style: none; margin-top: 2.2cqh; columns: 1; font-size: 2.6cqw; }
-.tix li { display: grid; grid-template-columns: 10cqw 1fr; padding: .45cqh 0; border-bottom: 1px dashed rgba(255,255,255,.25); }
-.tix time { font-family: "JB", monospace; color: #ff3df2; font-weight: 700; }
-.tix small { opacity: .55; margin-left: 1.5cqw; }
+.live .top b { font-family: "JB", monospace; color: #ff3df2; }
 
+.tix { list-style: none; flex: 1; min-height: 0; margin-top: 2.5cqh; display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); gap: .9cqh; }
+.tix li { position: relative; min-height: 0; overflow: hidden; background: #ff3df2; color: #0a0a0a; display: grid; grid-template-columns: 17% 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 3cqw; padding: 0 4cqw 0 0;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 1.4cqw, #000 1.5cqw) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 1.4cqw, #000 1.5cqw) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle at 0 50%, transparent 1.4cqw, #000 1.5cqw) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 1.4cqw, #000 1.5cqw) right / 51% 100% no-repeat; }
+.tix time { grid-column: 1; grid-row: 1 / -1; display: grid; place-items: center; font: 800 min(4cqw, 2.4cqh)/1 "JB", monospace; letter-spacing: -.03em; border-right: 2px dashed rgba(10,10,10,.45); padding-left: 1.8cqw; }
+.tix .t, .tix small { grid-column: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tix .t { grid-row: 2; font-size: min(3.2cqw, 1.9cqh); font-weight: 800; line-height: 1.35; }
+.tix small { grid-row: 3; font-size: min(2.5cqw, 1.5cqh); opacity: .7; line-height: 1.35; }
+.tix em { display: none; }
+.live .src { background: #0a0a0a; }
 /* summary */
 .sum { background: #f4f1ea; color: #0a0a0a; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 3cqh; flex: 1; max-height: 70cqh; }
