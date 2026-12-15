@@ -49,7 +49,7 @@ const slides = [
     <div class="c"><b>${sw.homeDays}</b><span>/ ${sw.homeFlags.length} DAYS</span></div>
     <em>${Math.round(sw.homeDays / sw.homeFlags.length * 100)}%</em>
   </div>
-  <p class="legend"><span><i class="a"></i>家 ${sw.homeDays}<small>days</small></span><span><i class="n"></i>家から${sw.nearKm}km以内 ${sw.nearDays}<small>days</small></span><span><i class="b"></i>遠出 ${sw.homeFlags.length - sw.homeDays - sw.nearDays}<small>days</small></span></p>
+  <dl class="legend"><div><i class="a"></i><dt>家</dt><dd>${sw.homeDays}<small>days</small></dd></div><div><i class="n"></i><dt>家から${sw.nearKm}km以内</dt><dd>${sw.nearDays}<small>days</small></dd></div><div><i class="b"></i><dt>遠出</dt><dd>${sw.homeFlags.length - sw.homeDays - sw.nearDays}<small>days</small></dd></div></dl>
   <p class="line">いちばん長い籠城は <b>${sw.streak.from} → ${sw.streak.to}</b>、<span style="white-space:nowrap">${sw.streak.days} 日間。</span></p>
   <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / window ↗</a>
 </section>`,
@@ -163,7 +163,7 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 
 /* home */
 .home { background: #3b1cff; color: #e9ff3b; }
-.donut { position: relative; width: 86cqw; aspect-ratio: 1; margin: 5cqh auto 0; }
+.donut { position: relative; width: 74cqw; aspect-ratio: 1; margin: 3cqh auto 0; }
 .donut svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
 .donut circle { fill: none; stroke-width: 20; }
 .donut .bg { stroke: rgba(255,255,255,.14); }
@@ -174,16 +174,17 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .s.on .donut .fg { animation: sweep 1.4s cubic-bezier(.2,.9,.2,1) .25s both; }
 @keyframes sweep { from { stroke-dasharray: 0 100; } }
 .donut .c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
-.donut .c b { font: 800 26cqw/0.9 "JB", monospace; letter-spacing: -.06em; color: #e9ff3b; }
+.donut .c b { font: 800 22cqw/0.9 "JB", monospace; letter-spacing: -.06em; color: #e9ff3b; }
 .donut .c span { font: 700 3.4cqw "JB", monospace; letter-spacing: .2em; color: #fff; margin-top: 1.4cqh; }
 .donut em { position: absolute; right: -3cqw; top: -1cqh; font: 800 9cqw "JB", monospace; font-style: normal; background: #e9ff3b; color: #3b1cff; padding: .1em .35em; transform: rotate(8deg); }
-.legend { margin-top: 3cqh; font-size: 3.4cqw; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 1.5cqw; }
-.legend i { display: inline-block; width: 3cqw; height: 3cqw; border-radius: 50%; }
-.legend { flex-wrap: wrap; row-gap: 1cqh; }
-.legend span { display: inline-flex; align-items: center; gap: 1.2cqw; margin-right: 3.5cqw; white-space: nowrap; }
-.legend small { font: 700 2.6cqw "JB", monospace; margin-left: .3em; opacity: .8; }
+.legend { margin-top: 3cqh; display: grid; gap: 1cqh; }
+.legend div { display: grid; grid-template-columns: 3.4cqw 1fr auto; align-items: center; gap: 2.4cqw; padding-bottom: 1cqh; border-bottom: 1px solid rgba(255,255,255,.18); }
+.legend i { width: 3.4cqw; height: 3.4cqw; border-radius: 50%; }
 .legend .a { background: #e9ff3b; } .legend .n { background: #b9a6ff; } .legend .b { background: rgba(255,255,255,.3); }
-.home .line { color: #fff; } .home .line b { color: #e9ff3b; }
+.legend dt { font-size: 3.8cqw; font-weight: 700; color: #fff; }
+.legend dd { font: 800 5cqw "JB", monospace; color: #e9ff3b; text-align: right; }
+.legend small { font: 700 2.8cqw "JB", monospace; color: #b9a6ff; margin-left: 1.2cqw; letter-spacing: .06em; }
+.home .line { color: #fff; padding-top: 2cqh; } .home .line b { color: #e9ff3b; }
 .home .note { color: #fff; }
 
 /* far */
