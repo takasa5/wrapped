@@ -7,6 +7,8 @@ if (!year || !dir || !out) throw new Error("使い方: node tools/build.mjs <年
 const sleepPath = `${dir}/sleep.js`, swarmPath = `${dir}/swarm.json`, livesPath = `${dir}/lives.json`;
 const films = JSON.parse(readFileSync(`${dir}/films.json`, "utf8"));   // [{ date: "MM.DD", title, score, image }]（Filmarks のマーク）
 const books = JSON.parse(readFileSync(`${dir}/books.json`, "utf8"));   // [{ date: "MM.DD", title, author, image }]（ブクログの読み終わった本）
+const extra = JSON.parse(readFileSync(`${dir}/extra.json`, "utf8"));   // { zoo: { visits: [["MM.DD", 場所], ...] }, baking: { count } }
+const zooPlaces = [...new Set(extra.zoo.visits.map(([, p]) => p))];
 const best = films.reduce((a, c) => (c.score > a.score ? c : a));
 const rest = films.filter((f) => f !== best);
 const w = {}; new Function("window", readFileSync(sleepPath, "utf8"))(w);
@@ -99,6 +101,18 @@ const slides = [
   <ul class="shelf" style="--rows:${Math.ceil(books.length / 3)}">${books.map((b, i) => `<li style="--r:${[-3, 2, -1, 3, -2, 1][i % 6]}deg"><img src="${esc(b.image)}" alt="" referrerpolicy="no-referrer"><time>${b.date}</time><span>${esc(b.title)}</span></li>`).join("")}</ul>
   <a class="src" href="https://takasa5.github.io/my_room/?item=books" target="_blank" rel="noopener">my room / books ↗</a>
 </section>`,
+`<section class="s zoo">
+  <p class="kick">08 / 動物園</p>
+  <div class="mega">${extra.zoo.visits.length}<span>VISITS</span></div>
+  <p class="sub">${zooPlaces.length} か所</p>
+  <ul class="zl">${zooPlaces.map((p) => { const ds = extra.zoo.visits.filter(([, q]) => q === p).map(([d]) => d); return `<li><span>${esc(p)}</span><b>${"🐾".repeat(ds.length)}</b><time>${ds.join(" / ")}</time></li>`; }).join("")}</ul>
+  <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / window ↗</a>
+</section>`,
+`<section class="s bake">
+  <p class="kick">09 / ベイキング</p>
+  <div class="tray">${Array.from({ length: extra.baking.count }, (_, k) => `<i style="--d:${k * .18}s"></i>`).join("")}</div>
+  <div class="mega">${extra.baking.count}<span>TIMES BAKED</span></div>
+</section>`,
 `<section class="s sum">
   <p class="kick">${year} — SUMMARY</p>
   <div class="tiles">
@@ -109,6 +123,8 @@ const slides = [
     <div class="t5"><small>ライブ</small><b>${lives.length}</b><i>shows</i></div>
     <div class="t6"><small>映画</small><b>${films.length}</b><i>films</i></div>
     <div class="t7"><small>本</small><b>${books.length}</b><i>books</i></div>
+    <div class="t8"><small>動物園</small><b>${extra.zoo.visits.length}</b><i>visits</i></div>
+    <div class="t9"><small>ベイキング</small><b>${extra.baking.count}</b><i>times</i></div>
   </div>
   <p class="foot">see you in ${Number(year) + 1}.</p>
   <a class="src" href="https://takasa5.github.io/my_room/" target="_blank" rel="noopener">my room ↗</a>
@@ -270,6 +286,26 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .shelf time { font: 800 2.8cqw "JB", monospace; margin-top: .8cqh; }
 .shelf span { font-size: 2.5cqw; font-weight: 700; line-height: 1.3; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 
+/* zoo */
+.zoo { background: #0f5132; color: #f6efd9; padding-bottom: 6cqh; }
+.zoo .mega { color: #ffb347; font-size: 40cqw; margin-top: 3cqh; }
+.zoo .sub { font: 800 6cqw "JB", "Hiragino Sans", monospace; margin-top: -1cqh; }
+.zl { list-style: none; margin-top: auto; border-top: 2px solid #f6efd9; }
+.zl li { display: grid; grid-template-columns: 1fr auto; row-gap: .3cqh; padding: 1.3cqh 0; border-bottom: 2px solid #f6efd9; }
+.zl span { font-size: 4.4cqw; font-weight: 800; }
+.zl b { font-size: 4.4cqw; text-align: right; letter-spacing: .1em; }
+.zl time { grid-column: 1 / -1; font: 700 3cqw "JB", monospace; color: #ffb347; }
+.zoo::before { content: "🦒"; position: absolute; right: -4cqw; top: 9cqh; font-size: 40cqw; transform: rotate(8deg); opacity: .9; }
+
+/* bake */
+.bake { background: #f3c77a; color: #5a2d0c; }
+.tray { margin: 8cqh -7cqw 0; padding: 4cqh 7cqw; background: repeating-linear-gradient(90deg, #3b2416 0 1cqw, #4a2e1c 1cqw 2cqw); display: grid; grid-template-columns: repeat(2, 1fr); gap: 4cqw; box-shadow: inset 0 1cqw 0 rgba(255,255,255,.08); }
+.tray i { aspect-ratio: 1.4; border-radius: 48% 52% 44% 56% / 60% 60% 40% 40%; background: radial-gradient(ellipse at 40% 30%, #f9d48b 0, #d98b3a 45%, #8a4a17 100%); box-shadow: 0 1.4cqw 0 #2a170c; }
+.s.on .tray i { animation: puff .9s cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(.3s + var(--d)); }
+@keyframes puff { from { transform: scale(.4); opacity: 0; } }
+.bake .mega { margin-top: auto; font-size: 50cqw; }
+.bake .mega span { font-size: 5cqw; letter-spacing: .2em; }
+
 /* summary */
 .sum { background: #f4f1ea; color: #0a0a0a; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 2cqw; margin-top: 3cqh; flex: 1; min-height: 0; }
@@ -280,6 +316,7 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .t1 { background: #3b1cff; color: #e9ff3b; } .t2 { background: #c6ff00; }
 .t3 { background: #070a1f; color: #ffd84a; } .t4 { background: #ff2d6f; }
 .t5 { background: #0a0a0a; color: #ff3df2; grid-column: 1 / -1; }
+.t8 { background: #0f5132; color: #ffb347; } .t9 { background: #f3c77a; color: #5a2d0c; }
 .t6 { background: #1a0508; color: #ffcc33; } .t7 { background: #e9dfc8; color: #1f3a2e; }
 
 .src { position: absolute; z-index: 7; right: 4cqw; bottom: 2.2cqh; font: 700 2.5cqw "JB", "Hiragino Sans", monospace; letter-spacing: .06em; color: inherit; opacity: .75; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .1em; }

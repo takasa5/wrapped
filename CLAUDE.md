@@ -4,7 +4,7 @@
 
 ## 作り方
 
-1. 下の「データの集め方」で `data/<年>/` に 6 つのファイルをそろえる（`data/` は `.gitignore` 済み。コミットしない）
+1. 下の「データの集め方」で `data/<年>/` に 7 つのファイルをそろえる（`data/` は `.gitignore` 済み。コミットしない）
 2. `node tools/build.mjs <年> data/<年> index.html`
 3. ブラウザで 1 枚ずつ見る（`index.html?s=<番号>` でその番号のスライドから始まる。0 が表紙）
 4. `index.html` だけをコミットして push する
@@ -20,6 +20,7 @@
 | `swarm.json` | 家にいた日・近所だけの日・一番遠く | 下の Swarm の手順 |
 | `films.json` | `[{ date: "MM.DD", title, score, image }]` | Filmarks（ユーザー `tks5`）のマーク。一覧（`/users/tks5?page=N`）のカードの `#mark-<id>` から `/movies/<作品>/reviews/<id>` を開くと、`c-media__date` にマークした日がある（感想なしのマークも開ける）。ポスターは一覧のカードの画像（`fitpad/300/420`）。一番点の高いものが大きく出る |
 | `books.json` | `[{ date: "MM.DD", title, author, image }]` | ブクログ（`takasa5`）の「読み終わった」を読了日順で開き、その年の分。表紙は本棚の画像 |
+| `extra.json` | `{ zoo: { visits: [["MM.DD", 場所], ...] }, baking: { count } }` | 動物園・水族館は Swarm のチェックインのカテゴリ（Zoo / 動物園 / Aquarium / 水族館）から日ごとに拾い、場所の名前を手でそろえる。ベイキングは本人に Google フォトで数えてもらう（API では読めない） |
 | `photo.jpg` | 一番遠くのスライドの写真 | 本人にもらう。縦長に切り抜き、EXIF（位置情報）を落として保存する。人が写り込んでいないか目で確かめる |
 
 ### Swarm（家にいた日・一番遠く）
