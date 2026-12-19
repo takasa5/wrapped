@@ -7,7 +7,7 @@ if (!year || !dir || !out) throw new Error("使い方: node tools/build.mjs <年
 const sleepPath = `${dir}/sleep.js`, swarmPath = `${dir}/swarm.json`, livesPath = `${dir}/lives.json`;
 const films = JSON.parse(readFileSync(`${dir}/films.json`, "utf8"));   // [{ date: "MM.DD", title, score, image }]（Filmarks のマーク）
 const books = JSON.parse(readFileSync(`${dir}/books.json`, "utf8"));   // [{ date: "MM.DD", title, author, image }]（ブクログの読み終わった本）
-const extra = JSON.parse(readFileSync(`${dir}/extra.json`, "utf8"));   // { zoo: { visits: [["MM.DD", 場所], ...], photos: [[ファイル名, 動物, 場所, 手書きの英字], ...] }, baking: { count } }
+const extra = JSON.parse(readFileSync(`${dir}/extra.json`, "utf8"));   // { zoo: { visits: [["MM.DD", 場所], ...], photos: [[ファイル名, 動物, 場所, 手書きの英字], ...] }, baking: { count, items: [["MM.DD", ファイル名, 手書きの英字], ...] } }
 const zooPlaces = [...new Set(extra.zoo.visits.map(([, p]) => p))];
 const best = films.reduce((a, c) => (c.score > a.score ? c : a));
 const rest = films.filter((f) => f !== best);
@@ -111,7 +111,7 @@ const slides = [
 </section>`,
 `<section class="s bake">
   <p class="kick">09 / ベイキング</p>
-  <div class="tray">${Array.from({ length: extra.baking.count }, (_, k) => `<i style="--d:${k * .18}s"></i>`).join("")}</div>
+  <div class="pan">${(extra.baking.items || []).map(([d, f, label], k) => `<figure style="--d:${k * .15}s"><span><img src="data:image/jpeg;base64,${readFileSync(`${dir}/${f}`).toString("base64")}" alt="${esc(label)}"></span><figcaption>${esc(label)} <b>${d.replace(/^0/, "").replace(/\.0/, ".")}</b></figcaption></figure>`).join("")}</div>
   <div class="mega">${extra.baking.count}<span>TIMES BAKED</span></div>
 </section>`,
 `<section class="s sum">
@@ -328,11 +328,16 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 
 /* bake */
 .bake { background: #f3c77a; color: #5a2d0c; }
-.tray { margin: 8cqh -7cqw 0; padding: 4cqh 7cqw; background: repeating-linear-gradient(90deg, #3b2416 0 1cqw, #4a2e1c 1cqw 2cqw); display: grid; grid-template-columns: repeat(2, 1fr); gap: 4cqw; box-shadow: inset 0 1cqw 0 rgba(255,255,255,.08); }
-.tray i { aspect-ratio: 1.4; border-radius: 48% 52% 44% 56% / 60% 60% 40% 40%; background: radial-gradient(ellipse at 40% 30%, #f9d48b 0, #d98b3a 45%, #8a4a17 100%); box-shadow: 0 1.4cqw 0 #2a170c; }
-.s.on .tray i { animation: puff .9s cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(.3s + var(--d)); }
-@keyframes puff { from { transform: scale(.4); opacity: 0; } }
-.bake .mega { margin-top: auto; font-size: 50cqw; }
+.pan { margin: 5cqh -3cqw 0; padding: 4.5cqw 3.5cqw 3cqw; border-radius: 3cqw; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3cqw 2.5cqw;
+  background: radial-gradient(130% 90% at 30% 20%, #fbf6ea, #efe5cf); box-shadow: 0 0 0 2.2cqw #9aa0a6, 0 0 0 2.6cqw #6f757b, 0 3cqw 5cqw rgba(90,45,12,.35); transform: rotate(-1.5deg); }
+.pan figure { display: flex; flex-direction: column; align-items: center; opacity: 0; }
+.pan span { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 1cqw 1.6cqw rgba(90,45,12,.35), inset 0 0 0 .6cqw rgba(255,255,255,.35); }
+.pan img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pan figcaption { margin-top: 1cqh; font: 600 4.2cqw/1 "Pen", cursive; color: #5a2d0c; white-space: nowrap; }
+.pan figcaption b { font-weight: 500; color: #b5651d; }
+.s.on .pan figure { animation: puff .9s cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(.3s + var(--d)); }
+@keyframes puff { from { transform: scale(.4); opacity: 0; } to { opacity: 1; } }
+.bake .mega { margin-top: auto; font-size: 46cqw; }
 .bake .mega span { font-size: 5cqw; letter-spacing: .2em; }
 
 /* summary */
