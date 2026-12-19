@@ -104,7 +104,7 @@ const slides = [
 `<section class="s zoo">
   <p class="kick">08 / 動物園</p>
   <div class="zh"><div class="mega">${extra.zoo.visits.length}<span>VISITS</span></div><p class="sub">${zooPlaces.length}<small>か所</small></p></div>
-  <div class="pola">${(extra.zoo.photos || []).map(([f, animal, place]) => `<figure><img src="data:image/jpeg;base64,${readFileSync(`${dir}/${f}`).toString("base64")}" alt="${esc(animal)}"><figcaption><b>${esc(animal)}</b><small>${esc(place)}</small></figcaption></figure>`).join("")}</div>
+  <div class="pola">${(extra.zoo.photos || []).map(([f, animal, place]) => `<figure><span class="ph"><img src="data:image/jpeg;base64,${readFileSync(`${dir}/${f}`).toString("base64")}" alt="${esc(`${animal}（${place}）`)}"></span></figure>`).join("")}</div>
   <ul class="zl">${zooPlaces.map((p) => { const ds = extra.zoo.visits.filter(([, q]) => q === p).map(([d]) => d); return `<li><span>${esc(p)}</span><b>${"🐾".repeat(ds.length)}</b><time>${ds.join(" / ")}</time></li>`; }).join("")}</ul>
   <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / window ↗</a>
 </section>`,
@@ -294,17 +294,24 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .zoo .sub { font: 800 10cqw/1 "JB", "Hiragino Sans", monospace; }
 .zoo .sub small { font-size: 4.4cqw; margin-left: 1cqw; }
 .pola { position: relative; flex: 1; margin: 1.5cqh -3cqw 1.5cqh; }
-.pola figure { position: absolute; width: 41cqw; background: #fbf8ef; padding: 2cqw 2cqw 0; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.35); color: #2b2b2b;
+.pola figure { position: absolute; width: 40cqw; padding: 2.3cqw 2.3cqw 9.5cqw; border-radius: .4cqw;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), linear-gradient(160deg, #fbf9f2 0%, #f1ecdf 55%, #e9e3d3 100%);
+  box-shadow: 0 .2cqw .3cqw rgba(0,0,0,.25), 0 2.4cqw 4cqw -1.2cqw rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.6), inset 0 -.6cqw 1.2cqw rgba(120,100,60,.12);
   opacity: 0; transform: translateY(3cqh) rotate(var(--r)); transition: opacity .5s, transform .6s cubic-bezier(.2,1.4,.4,1); }
-.pola img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
-.pola figure:nth-child(2) img { object-position: 50% 15%; }
-.pola figcaption { display: flex; flex-direction: column; padding: .6cqh .5cqw .8cqh; line-height: 1.2; }
-.pola figcaption b { font-size: 3.8cqw; }
-.pola figcaption small { font-size: 2.7cqw; color: #6b6b6b; }
-.pola figure:nth-child(1) { --r: -5deg; left: 3cqw; top: 0; }
-.pola figure:nth-child(2) { --r: 4deg; right: 2cqw; top: 2cqh; }
-.pola figure:nth-child(3) { --r: 3deg; left: 4cqw; bottom: 1cqh; }
-.pola figure:nth-child(4) { --r: -4deg; right: 3cqw; bottom: -1cqh; }
+.pola .ph { position: relative; display: block; overflow: hidden; background: #1d1a16; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.pola img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: sepia(.22) saturate(.82) contrast(1.06) brightness(1.04) hue-rotate(-6deg); }
+.pola .ph::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 120% at 50% 45%, transparent 55%, rgba(30,20,10,.38) 100%), linear-gradient(125deg, rgba(255,200,140,.22), transparent 40%, transparent 70%, rgba(80,140,170,.14));
+  mix-blend-mode: multiply; }
+.pola .ph::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.14) 45%, transparent 60%); }
+.pola figure::before { content: ""; position: absolute; z-index: 2; top: -1.6cqw; left: 50%; width: 15cqw; height: 4.4cqw; margin-left: -7.5cqw;
+  background: linear-gradient(rgba(255,252,240,.62), rgba(240,232,210,.55)); box-shadow: 0 .2cqw .4cqw rgba(0,0,0,.12);
+  transform: rotate(var(--t, -4deg)); clip-path: polygon(2% 0, 98% 4%, 100% 30%, 97% 62%, 100% 100%, 3% 96%, 0 70%, 3% 35%); }
+.pola figure:nth-child(1) { --r: -5deg; --t: 6deg; left: 4cqw; top: 1cqh; }
+.pola figure:nth-child(2) { --r: 4deg; --t: -8deg; right: 4cqw; top: 2.5cqh; }
+.pola figure:nth-child(3) { --r: 3deg; left: 6cqw; bottom: 0; }
+.pola figure:nth-child(3)::before, .pola figure:nth-child(4)::before { display: none; }
+.pola figure:nth-child(4) { --r: -6deg; right: 3cqw; bottom: .5cqh; }
 .s.on .pola figure { opacity: 1; transform: rotate(var(--r)); }
 .s.on .pola figure:nth-child(2) { transition-delay: .25s; }
 .s.on .pola figure:nth-child(3) { transition-delay: .5s; }

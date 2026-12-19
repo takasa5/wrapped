@@ -20,7 +20,7 @@
 | `swarm.json` | 家にいた日・近所だけの日・一番遠く | 下の Swarm の手順 |
 | `films.json` | `[{ date: "MM.DD", title, score, image }]` | Filmarks（ユーザー `tks5`）のマーク。一覧（`/users/tks5?page=N`）のカードの `#mark-<id>` から `/movies/<作品>/reviews/<id>` を開くと、`c-media__date` にマークした日がある（感想なしのマークも開ける）。ポスターは一覧のカードの画像（`fitpad/300/420`）。一番点の高いものが大きく出る |
 | `books.json` | `[{ date: "MM.DD", title, author, image }]` | ブクログ（`takasa5`）の「読み終わった」を読了日順で開き、その年の分。表紙は本棚の画像 |
-| `extra.json` | `{ zoo: { visits: [["MM.DD", 場所], ...], photos: [[ファイル名, 動物, 場所], ...] }, baking: { count } }` | 動物園・水族館は Swarm のチェックインのカテゴリ（Zoo / 動物園 / Aquarium / 水族館）から日ごとに拾い、場所の名前を手でそろえる。ベイキングは本人に Google フォトで数えてもらう（API では読めない）。`photos` の写真（4 枚まで）は本人にもらい、正方形に切り抜いて EXIF を落とし、`data/<年>/` に置く |
+| `extra.json` | `{ zoo: { visits: [["MM.DD", 場所], ...], photos: [[ファイル名, 動物, 場所], ...] }, baking: { count } }` | 動物園・水族館は Swarm のチェックインのカテゴリ（Zoo / 動物園 / Aquarium / 水族館）から日ごとに拾い、場所の名前を手でそろえる。ベイキングは本人に Google フォトで数えてもらう（API では読めない）。`photos` の写真（4 枚まで）は本人にもらい、正方形に切り抜いて EXIF を落とし（ポラロイド風に並ぶ）、`data/<年>/` に置く |
 | `photo.jpg` | 一番遠くのスライドの写真 | 本人にもらう。縦長に切り抜き、EXIF（位置情報）を落として保存する。人が写り込んでいないか目で確かめる |
 
 ### Swarm（家にいた日・一番遠く）
