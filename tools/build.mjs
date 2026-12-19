@@ -7,7 +7,7 @@ if (!year || !dir || !out) throw new Error("使い方: node tools/build.mjs <年
 const sleepPath = `${dir}/sleep.js`, swarmPath = `${dir}/swarm.json`, livesPath = `${dir}/lives.json`;
 const films = JSON.parse(readFileSync(`${dir}/films.json`, "utf8"));   // [{ date: "MM.DD", title, score, image }]（Filmarks のマーク）
 const books = JSON.parse(readFileSync(`${dir}/books.json`, "utf8"));   // [{ date: "MM.DD", title, author, image }]（ブクログの読み終わった本）
-const extra = JSON.parse(readFileSync(`${dir}/extra.json`, "utf8"));   // { zoo: { visits: [["MM.DD", 場所], ...], photos: [[ファイル名, 動物, 場所], ...] }, baking: { count } }
+const extra = JSON.parse(readFileSync(`${dir}/extra.json`, "utf8"));   // { zoo: { visits: [["MM.DD", 場所], ...], photos: [[ファイル名, 動物, 場所, 手書きの英字], ...] }, baking: { count } }
 const zooPlaces = [...new Set(extra.zoo.visits.map(([, p]) => p))];
 const best = films.reduce((a, c) => (c.score > a.score ? c : a));
 const rest = films.filter((f) => f !== best);
@@ -22,6 +22,7 @@ const avg = Math.round(has.reduce((s, r) => s + r.n[2], 0) / has.length);
 const sw = JSON.parse(readFileSync(swarmPath, "utf8"));
 const photo = readFileSync(`${dir}/photo.jpg`).toString("base64");
 const font = readFileSync(new URL("./JetBrainsMono-latin.woff2", import.meta.url)).toString("base64");
+const pen = readFileSync(new URL("./Caveat-latin.woff2", import.meta.url)).toString("base64");   // ポラロイドの手書き（Caveat、OFL）
 const { lives, top } = JSON.parse(readFileSync(livesPath, "utf8"));   // lives: [["MM.DD", 公演名, 会場], ...]、top: [[アーティスト, 回数], ...]
 
 const H = (m) => [Math.floor(m / 60), m % 60];
@@ -104,7 +105,7 @@ const slides = [
 `<section class="s zoo">
   <p class="kick">08 / 動物園</p>
   <div class="zh"><div class="mega">${extra.zoo.visits.length}<span>VISITS</span></div><p class="sub">${zooPlaces.length}<small>か所</small></p></div>
-  <div class="pola">${(extra.zoo.photos || []).map(([f, animal, place]) => `<figure><span class="ph"><img src="data:image/jpeg;base64,${readFileSync(`${dir}/${f}`).toString("base64")}" alt="${esc(`${animal}（${place}）`)}"></span><figcaption>${esc(place)}</figcaption></figure>`).join("")}</div>
+  <div class="pola">${(extra.zoo.photos || []).map(([f, animal, place, label]) => `<figure><span class="ph"><img src="data:image/jpeg;base64,${readFileSync(`${dir}/${f}`).toString("base64")}" alt="${esc(`${animal}（${place}）`)}"></span><figcaption>${esc(label || place)}</figcaption></figure>`).join("")}</div>
   <ul class="zl">${zooPlaces.map((p) => { const ds = extra.zoo.visits.filter(([, q]) => q === p).map(([d]) => d); return `<li><span>${esc(p)}</span><b>${"🐾".repeat(ds.length)}</b><time>${ds.join(" / ")}</time></li>`; }).join("")}</ul>
   <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / window ↗</a>
 </section>`,
@@ -137,6 +138,7 @@ const html = `<!DOCTYPE html>
 <title>${year} wrapped</title>
 <style>
 @font-face { font-family: "JB"; font-weight: 100 800; src: url(data:font/woff2;base64,${font}) format("woff2"); }
+@font-face { font-family: "Pen"; font-weight: 400 700; src: url(data:font/woff2;base64,${pen}) format("woff2"); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: #0b0b0d; overflow: hidden; }
 body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; -webkit-font-smoothing: antialiased; user-select: none; }
@@ -308,7 +310,7 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
   background: linear-gradient(rgba(255,252,240,.62), rgba(240,232,210,.55)); box-shadow: 0 .2cqw .4cqw rgba(0,0,0,.12);
   transform: rotate(var(--t, -4deg)); clip-path: polygon(2% 0, 98% 4%, 100% 30%, 97% 62%, 100% 100%, 3% 96%, 0 70%, 3% 35%); }
 .pola figcaption { position: absolute; left: 2.2cqw; right: 2.2cqw; bottom: 0; height: 8.6cqw; display: flex; align-items: center; justify-content: center;
-  font: 600 2.7cqw/1 "Klee", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif; color: #2f3a4a; opacity: .85; letter-spacing: .02em; white-space: nowrap; transform: rotate(-1.5deg); }
+  font: 500 5.6cqw/1 "Pen", cursive; color: #26324a; opacity: .88; white-space: nowrap; transform: rotate(-1.5deg); }
 .pola figure:nth-child(1) { --r: -5deg; --t: 6deg; left: 5cqw; top: 0; }
 .pola figure:nth-child(2) { --r: 4deg; --t: -8deg; right: 5cqw; top: 0; }
 .pola figure:nth-child(3) { --r: 3deg; left: 8cqw; bottom: 0; }
