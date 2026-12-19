@@ -7,7 +7,7 @@ if (!year || !dir || !out) throw new Error("使い方: node tools/build.mjs <年
 const sleepPath = `${dir}/sleep.js`, swarmPath = `${dir}/swarm.json`, livesPath = `${dir}/lives.json`;
 const films = JSON.parse(readFileSync(`${dir}/films.json`, "utf8"));   // [{ date: "MM.DD", title, score, image }]（Filmarks のマーク）
 const books = JSON.parse(readFileSync(`${dir}/books.json`, "utf8"));   // [{ date: "MM.DD", title, author, image }]（ブクログの読み終わった本）
-const extra = JSON.parse(readFileSync(`${dir}/extra.json`, "utf8"));   // { zoo: { visits: [["MM.DD", 場所], ...] }, baking: { count } }
+const extra = JSON.parse(readFileSync(`${dir}/extra.json`, "utf8"));   // { zoo: { visits: [["MM.DD", 場所], ...], photos: [[ファイル名, 動物, 場所], ...] }, baking: { count } }
 const zooPlaces = [...new Set(extra.zoo.visits.map(([, p]) => p))];
 const best = films.reduce((a, c) => (c.score > a.score ? c : a));
 const rest = films.filter((f) => f !== best);
@@ -103,8 +103,8 @@ const slides = [
 </section>`,
 `<section class="s zoo">
   <p class="kick">08 / 動物園</p>
-  <div class="mega">${extra.zoo.visits.length}<span>VISITS</span></div>
-  <p class="sub">${zooPlaces.length} か所</p>
+  <div class="zh"><div class="mega">${extra.zoo.visits.length}<span>VISITS</span></div><p class="sub">${zooPlaces.length}<small>か所</small></p></div>
+  <div class="pola">${(extra.zoo.photos || []).map(([f, animal, place]) => `<figure><img src="data:image/jpeg;base64,${readFileSync(`${dir}/${f}`).toString("base64")}" alt="${esc(animal)}"><figcaption><b>${esc(animal)}</b><small>${esc(place)}</small></figcaption></figure>`).join("")}</div>
   <ul class="zl">${zooPlaces.map((p) => { const ds = extra.zoo.visits.filter(([, q]) => q === p).map(([d]) => d); return `<li><span>${esc(p)}</span><b>${"🐾".repeat(ds.length)}</b><time>${ds.join(" / ")}</time></li>`; }).join("")}</ul>
   <a class="src" href="https://takasa5.github.io/my_room/?item=window" target="_blank" rel="noopener">my room / window ↗</a>
 </section>`,
@@ -288,14 +288,32 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 
 /* zoo */
 .zoo { background: #0f5132; color: #f6efd9; padding-bottom: 6cqh; }
-.zoo .mega { color: #ffb347; font-size: 40cqw; margin-top: 3cqh; }
-.zoo .sub { font: 800 6cqw "JB", "Hiragino Sans", monospace; margin-top: -1cqh; }
-.zl { list-style: none; margin-top: auto; border-top: 2px solid #f6efd9; }
-.zl li { display: grid; grid-template-columns: 1fr auto; row-gap: .3cqh; padding: 1.3cqh 0; border-bottom: 2px solid #f6efd9; }
-.zl span { font-size: 4.4cqw; font-weight: 800; }
-.zl b { font-size: 4.4cqw; text-align: right; letter-spacing: .1em; }
-.zl time { grid-column: 1 / -1; font: 700 3cqw "JB", monospace; color: #ffb347; }
-.zoo::before { content: "🦒"; position: absolute; right: -4cqw; top: 9cqh; font-size: 40cqw; transform: rotate(8deg); opacity: .9; }
+.zh { display: flex; align-items: baseline; justify-content: space-between; margin-top: 1.5cqh; }
+.zoo .mega { color: #ffb347; font-size: 20cqw; margin: 0; display: flex; align-items: baseline; }
+.zoo .mega span { display: inline; font-size: 6cqw; margin: 0 0 0 2cqw; letter-spacing: .25em; }
+.zoo .sub { font: 800 10cqw/1 "JB", "Hiragino Sans", monospace; }
+.zoo .sub small { font-size: 4.4cqw; margin-left: 1cqw; }
+.pola { position: relative; flex: 1; margin: 1.5cqh -3cqw 1.5cqh; }
+.pola figure { position: absolute; width: 41cqw; background: #fbf8ef; padding: 2cqw 2cqw 0; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.35); color: #2b2b2b;
+  opacity: 0; transform: translateY(3cqh) rotate(var(--r)); transition: opacity .5s, transform .6s cubic-bezier(.2,1.4,.4,1); }
+.pola img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.pola figure:nth-child(2) img { object-position: 50% 15%; }
+.pola figcaption { display: flex; flex-direction: column; padding: .6cqh .5cqw .8cqh; line-height: 1.2; }
+.pola figcaption b { font-size: 3.8cqw; }
+.pola figcaption small { font-size: 2.7cqw; color: #6b6b6b; }
+.pola figure:nth-child(1) { --r: -5deg; left: 3cqw; top: 0; }
+.pola figure:nth-child(2) { --r: 4deg; right: 2cqw; top: 2cqh; }
+.pola figure:nth-child(3) { --r: 3deg; left: 4cqw; bottom: 1cqh; }
+.pola figure:nth-child(4) { --r: -4deg; right: 3cqw; bottom: -1cqh; }
+.s.on .pola figure { opacity: 1; transform: rotate(var(--r)); }
+.s.on .pola figure:nth-child(2) { transition-delay: .25s; }
+.s.on .pola figure:nth-child(3) { transition-delay: .5s; }
+.s.on .pola figure:nth-child(4) { transition-delay: .75s; }
+.zl { list-style: none; border-top: 2px solid #f6efd9; }
+.zl li { display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; column-gap: 2.5cqw; padding: .7cqh 0; border-bottom: 1px solid rgba(246,239,217,.5); }
+.zl span { font-size: 3.6cqw; font-weight: 800; white-space: nowrap; }
+.zl b { font-size: 3cqw; letter-spacing: .05em; text-align: right; }
+.zl time { font: 700 2.8cqw "JB", monospace; color: #ffb347; text-align: right; min-width: 25cqw; }
 
 /* bake */
 .bake { background: #f3c77a; color: #5a2d0c; }
