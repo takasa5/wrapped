@@ -113,7 +113,7 @@ const slides = [
 </section>`,
 `<section class="s bake">
   <p class="kick">09 / ベイキング</p>
-  <div class="pan">${(extra.baking.items || []).map(([d, f, label], k) => `<figure style="--d:${k * .15}s"><span><img src="data:image/jpeg;base64,${readFileSync(`${dir}/${f}`).toString("base64")}" alt="${esc(label)}"></span><figcaption>${esc(label)} <b>${d.replace(/^0/, "").replace(/\.0/, ".")}</b></figcaption></figure>`).join("")}</div>
+  <div class="pan${(extra.baking.items || []).length > 6 ? " wide" : ""}">${(extra.baking.items || []).map(([d, f, label], k) => `<figure style="--d:${k * .15}s"><span><img src="data:image/jpeg;base64,${readFileSync(`${dir}/${f}`).toString("base64")}" alt="${esc(label)}"></span><figcaption>${esc(label)}<b>${d.replace(/^0/, "").replace(/\.0/, ".")}</b></figcaption></figure>`).join("")}</div>
   <div class="mega">${extra.baking.count}<span>TIMES BAKED</span></div>
   <p class="line">新しい趣味。</p>
 </section>`,
@@ -337,7 +337,10 @@ body { display: grid; place-items: center; font-family: "Hiragino Sans", "Noto S
 .pan span { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 1cqw 1.6cqw rgba(90,45,12,.35), inset 0 0 0 .6cqw rgba(255,255,255,.35); }
 .pan img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pan figcaption { margin-top: 1cqh; font: 600 4.2cqw/1 "Pen", cursive; color: #5a2d0c; white-space: nowrap; }
+.pan figcaption { display: flex; flex-direction: column; align-items: center; gap: .3cqh; }
 .pan figcaption b { font-weight: 500; color: #b5651d; }
+.pan.wide { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5cqw 2cqw; padding: 4cqw 3cqw 2.5cqw; }
+.pan.wide figcaption { font-size: 3.7cqw; }
 .s.on .pan figure { animation: puff .9s cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(.3s + var(--d)); }
 @keyframes puff { from { transform: scale(.4); opacity: 0; } to { opacity: 1; } }
 .bake .mega { margin-top: auto; font-size: 38cqw; }
